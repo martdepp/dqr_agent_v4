@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DQR Agent</title>
+  <link rel="stylesheet" href="/static/css/terminal.css" />
+</head>
+<body>
+  <!-- Header bar -->
+  <div class="header-bar">
+    <span class="header-logo">DQR AGENT</span>
+    <span class="header-title">AUTONOMOUS STATA DQR AGENT</span>
+    <span class="header-right">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-label">CONNECTING...</span>
+      &nbsp;|&nbsp;
+      <span id="clock"></span>
+    </span>
+  </div>
+
+  <!-- Main layout -->
+  <div class="main-layout">
+
+    <!-- Left panel: job list -->
+    <div class="panel panel-left">
+      <div class="panel-header">RECENT JOBS <span class="muted">/ last 20</span></div>
+      <div class="panel-body" id="job-list">
+        <div class="muted center">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Right panel: job detail -->
+    <div class="panel panel-right">
+      <div class="panel-header">JOB DETAIL <span class="muted" id="detail-job-id"></span></div>
+      <div class="panel-body" id="job-detail">
+        <div class="muted center">Select a job to view details</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Multi-agent panel -->
+  <div class="multi-panel">
+    <div class="multi-panel-header">
+      <span class="header-logo" style="font-size:11px">MULTI-AGENT DQR</span>
+      <span class="muted" style="font-size:10px">/ Editor → Reviewer → Admin → Email</span>
+    </div>
+    <div class="multi-panel-body">
+      <div class="multi-left">
+        <div class="panel-header">MULTI-AGENT JOBS</div>
+        <div id="multi-job-list" class="panel-body">
+          <div class="muted center">No jobs yet</div>
+        </div>
+      </div>
+      <div class="multi-right">
+        <div class="panel-header">JOB PROGRESS <span class="muted" id="multi-detail-id"></span></div>
+        <div id="multi-job-detail" class="panel-body">
+          <div class="muted center">Select a job to view progress</div>
+        </div>
+      </div>
+    </div>
+    <div class="multi-trigger-bar">
+      <span class="muted">RAW FOLDER ›</span>
+      <input id="raw-folder-input" type="text"
+             placeholder="C:\...\BO Registration\Raw" spellcheck="false" />
+      <button id="multi-start-btn" onclick="startMultiAgent()">▶ START DQR</button>
+      <span id="multi-trigger-msg" class="trigger-msg"></span>
+    </div>
+  </div>
+
+  <!-- Bottom bar: manual trigger -->
+  <div class="bottom-bar">
+    <span class="muted">MANUAL REVIEW ›</span>
+    <input id="file-path-input" type="text" placeholder="/path/to/file.do" spellcheck="false" />
+    <button id="trigger-btn" onclick="triggerReview()">RUN DQR</button>
+    <span id="trigger-msg" class="trigger-msg"></span>
+  </div>
+
+  <script src="/static/js/terminal.js"></script>
+</body>
+</html>
